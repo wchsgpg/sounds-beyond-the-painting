@@ -1,0 +1,210 @@
+{
+  "videos": [
+    {
+      "video": "assets/afternoon/hermit/story.mp4",
+      "video_duration_ms": 15033,
+      "cues": [
+        {
+          "start_ms": 1560,
+          "end_ms": 3180,
+          "ko": "산길 너머 돌아가는 구름은 아득하고,",
+          "en": "Far up the path, homebound clouds."
+        },
+        {
+          "start_ms": 3930,
+          "end_ms": 5640,
+          "ko": "고향은 꿈결마다 찾아오네.",
+          "en": "My old home visits in dreams."
+        },
+        {
+          "start_ms": 6480,
+          "end_ms": 7930,
+          "ko": "가을바람이 나그네의 귀밑머리를 스치고,",
+          "en": "Autumn wind brushes my temples."
+        },
+        {
+          "start_ms": 8440,
+          "end_ms": 10480,
+          "ko": "밝은 달은 고향 그리는 마음을 비추네.",
+          "en": "Moonlight on a homesick heart."
+        },
+        {
+          "start_ms": 14080,
+          "end_ms": 14580,
+          "ko": "하아…",
+          "en": "Ah…"
+        }
+      ],
+      "voice_windows_ms": [
+        [
+          1530,
+          3220
+        ],
+        [
+          3900,
+          5680
+        ],
+        [
+          6440,
+          7960
+        ],
+        [
+          8400,
+          10520
+        ],
+        [
+          14030,
+          14600
+        ]
+      ]
+    },
+    {
+      "video": "assets/night/fisherman/story.mp4",
+      "video_duration_ms": 14533,
+      "cues": [
+        {
+          "start_ms": 980,
+          "end_ms": 3700,
+          "ko": "달이 활처럼 휘었네, 에헤야.",
+          "en": "A crescent moon, oh-ho."
+        },
+        {
+          "start_ms": 4300,
+          "end_ms": 6690,
+          "ko": "조각배 한 척이네, 에헤야.",
+          "en": "A little boat, oh-ho."
+        },
+        {
+          "start_ms": 6780,
+          "end_ms": 8800,
+          "ko": "집으로 돌아가네.",
+          "en": "Homeward I go."
+        },
+        {
+          "start_ms": 8890,
+          "end_ms": 9380,
+          "ko": "어…",
+          "en": "Ah…"
+        },
+        {
+          "start_ms": 11450,
+          "end_ms": 12370,
+          "ko": "음… 그게…",
+          "en": "Um… that…"
+        },
+        {
+          "start_ms": 12730,
+          "end_ms": 14040,
+          "ko": "(작게 웃는다)",
+          "en": "(Chuckles)"
+        }
+      ],
+      "voice_windows_ms": [
+        [
+          0,
+          3700
+        ],
+        [
+          4260,
+          11000
+        ],
+        [
+          11400,
+          14080
+        ]
+      ]
+    },
+    {
+      "video": "assets/night/hermit/story.mp4",
+      "video_duration_ms": 15033,
+      "cues": [
+        {
+          "start_ms": 340,
+          "end_ms": 3100,
+          "ko": "등불 하나 외롭고, 한밤은 길기만 하네.",
+          "en": "One lone lamp. The midnight hours drag on."
+        },
+        {
+          "start_ms": 3800,
+          "end_ms": 6130,
+          "ko": "산 위 달이 창 반쪽을 채워 서재를 비추네.",
+          "en": "Half a window of moonlight fills my study."
+        },
+        {
+          "start_ms": 6780,
+          "end_ms": 8060,
+          "ko": "멀리서 고향을 그리네…",
+          "en": "I think of home…"
+        },
+        {
+          "start_ms": 8300,
+          "end_ms": 9770,
+          "ko": "음… 고향, 고향이라…",
+          "en": "Hmm… home, home…"
+        },
+        {
+          "start_ms": 12650,
+          "end_ms": 13310,
+          "ko": "하아…",
+          "en": "Ah…"
+        }
+      ],
+      "voice_windows_ms": [
+        [
+          300,
+          3110
+        ],
+        [
+          3750,
+          6140
+        ],
+        [
+          6750,
+          9780
+        ],
+        [
+          12620,
+          13340
+        ]
+      ]
+    },
+    {
+      "video": "assets/night/monk/story.mp4",
+      "video_duration_ms": 15033,
+      "cues": [
+        {
+          "start_ms": 280,
+          "end_ms": 2670,
+          "ko": "오능, 이제 돌아와 쉬어라.",
+          "en": "Wuneng, time to come back and rest."
+        },
+        {
+          "start_ms": 3040,
+          "end_ms": 4040,
+          "ko": "네, 스승님.",
+          "en": "Yes, Master."
+        },
+        {
+          "start_ms": 9570,
+          "end_ms": 11140,
+          "ko": "스승님, 신발을 잃어버렸어요.",
+          "en": "Master, I lost my shoe."
+        }
+      ],
+      "voice_windows_ms": [
+        [
+          240,
+          2670
+        ],
+        [
+          3010,
+          4060
+        ],
+        [
+          9540,
+          11160
+        ]
+      ]
+    }
+  ]
+}

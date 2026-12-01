@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9dfc9">
+  <meta name="description" content="그림 밖의 소리 · 画外之声 · Sounds Beyond the Painting">
+  <title>그림 밖의 소리</title>
+  <link rel="stylesheet" href="./src/styles/main.css?v=scene-details-1">
+</head>
+<body>
+  <main id="experience" data-state="LOADING">
+    <header class="toolbar">
+      <div class="identity">
+        <span class="mark" aria-hidden="true">聲</span>
+        <span data-i18n="title">그림 밖의 소리</span>
+      </div>
+      <button class="quiet return" type="button" id="return" hidden><span aria-hidden="true">‹</span> <span data-i18n="back"></span></button>
+      <div class="tools">
+        <nav class="languages" data-i18n-aria="language">
+          <button type="button" lang="ko" data-language="ko" aria-pressed="true">한국어</button>
+          <button type="button" lang="zh" data-language="zh" aria-pressed="false">中文</button>
+          <button type="button" lang="en" data-language="en" aria-pressed="false">EN</button>
+        </nav>
+        <button type="button" class="quiet tool" id="sound" data-dialog="soundDialog" data-i18n-aria="sound" data-i18n-title="sound">
+          <span class="icon icon-sound" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="quiet tool" id="fullscreen" data-i18n-aria="fullscreen" data-i18n-title="fullscreen">
+          <span class="icon icon-fullscreen" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+
+    <section id="loading" class="loading" aria-labelledby="loading-label">
+      <div class="mark" aria-hidden="true">聲</div>
+      <h1 data-i18n="title">그림 밖의 소리</h1>
+      <label for="load-progress" id="loading-label" data-i18n="loading" aria-live="polite">그림을 펼치는 중...</label>
+      <progress id="load-progress" value="0" max="1"></progress>
+      <button type="button" class="quiet" id="retry" data-i18n="retry" hidden></button>
+    </section>
+
+    <section class="scene" id="scene" data-i18n-aria="painting" hidden>
+      <div class="artboard" id="artboard">
+        <img class="art-bleed" id="art-bleed" alt="" aria-hidden="true" draggable="false">
+        <div class="landscape-space" id="landscape-space">
+          <div class="landscape-plane" id="landscape-plane">
+            <img class="art-layer" id="landscape" alt="" draggable="false">
+            <div class="hotspots" id="hotspots"></div>
+            <div id="halo" class="halo" aria-hidden="true" hidden></div>
+          </div>
+        </div>
+        <div class="character-frame" id="character-frame" hidden>
+          <img class="art-layer" id="cover" alt="" draggable="false">
+          <video class="art-layer character-video" id="idle" playsinline preload="none" aria-hidden="true"></video>
+          <video class="art-layer character-video" id="story" playsinline preload="none" aria-hidden="true"></video>
+          <button type="button" class="hotspot story-spot" id="story-trigger" data-i18n-aria="playStory" hidden></button>
+          <button type="button" class="hotspot time-hotspot" id="time-hotspot" data-shape="ellipse" hidden></button>
+          <span class="scene-label" id="scene-label" hidden></span>
+          <div class="story-subtitles" id="story-subtitles" hidden>
+            <span lang="ko"></span>
+            <span lang="en"></span>
+          </div>
+        </div>
+        <video class="art-layer cloud-video" id="cloud" playsinline preload="none" aria-hidden="true"></video>
+        <div class="seals" id="seals" data-i18n-aria="seals" hidden></div>
+        <button type="button" class="enter" id="enter" hidden><span data-i18n="enter"></span></button>
+        <div class="scene-caption" id="scene-caption">
+          <span class="scene-message" id="scene-message" role="status"></span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-credit"><span data-i18n="creditShort"></span><span aria-hidden="true">·</span><span>2026</span></div>
+      <nav class="footer-actions" data-i18n-aria="tools">
+        <button type="button" class="quiet camera" id="camera"><span class="camera-dot" aria-hidden="true"></span><span id="camera-label"></span></button>
+        <button type="button" class="quiet" data-dialog="helpDialog" data-i18n="help"></button>
+        <button type="button" class="quiet" data-dialog="aboutDialog" data-i18n="about"></button>
+      </nav>
+    </footer>
+    <div id="notice" class="toast" role="status" hidden></div>
+    <div id="pointer" class="pointer" aria-hidden="true" hidden>
+      <svg class="dwell-ring" viewBox="0 0 32 32" aria-hidden="true">
+        <circle class="dwell-track" cx="16" cy="16" r="13"></circle>
+        <circle class="dwell-progress" cx="16" cy="16" r="13" pathLength="1"></circle>
+      </svg>
+    </div>
+
+    <dialog id="helpDialog" aria-labelledby="help-title">
+      <div class="dialog-head"><h2 id="help-title" data-i18n="help"></h2><button class="quiet dialog-close" data-close data-i18n-aria="close" type="button">×</button></div>
+      <ul class="instructions">
+        <li><canvas class="help-icon" data-gesture-icon="move" width="48" height="48" aria-hidden="true"></canvas><span data-i18n="moveHelp"></span></li>
+        <li><canvas class="help-icon" data-gesture-icon="dwell" width="48" height="48" aria-hidden="true"></canvas><span data-i18n="selectHelp"></span></li>
+        <li><canvas class="help-icon" data-gesture-icon="complete" width="48" height="48" aria-hidden="true"></canvas><span data-i18n="confirmHelp"></span></li>
+        <li><canvas class="help-icon" data-gesture-icon="story" width="48" height="48" aria-hidden="true"></canvas><span data-i18n="storyHelp"></span></li>
+        <li id="palm-help" hidden><canvas class="help-icon" data-gesture-icon="palm" width="48" height="48" aria-hidden="true"></canvas><span data-i18n="palmHelp"></span></li>
+      </ul>
+      <p data-i18n="mouseHelp"></p>
+      <p class="dialog-note" data-i18n="cameraPrivacy"></p>
+    </dialog>
+    <dialog id="aboutDialog" aria-labelledby="about-title">
+      <div class="dialog-head"><h2 id="about-title" data-i18n="about"></h2><button class="quiet dialog-close" data-close data-i18n-aria="close" type="button">×</button></div>
+      <p class="about-work" data-i18n="title"></p>
+      <p data-i18n="description"></p>
+      <dl id="credits"></dl>
+      <button type="button" class="quiet text-link" id="restart" data-i18n="restart"></button>
+    </dialog>
+    <dialog id="soundDialog" aria-labelledby="sound-title">
+      <div class="dialog-head"><h2 id="sound-title" data-i18n="sound"></h2><button class="quiet dialog-close" data-close data-i18n-aria="close" type="button">×</button></div>
+      <label class="range-label" for="music-level"><span data-i18n="music"></span><output id="music-value"></output></label>
+      <input id="music-level" type="range" min="0" max="100" step="1">
+      <label class="range-label" for="effects-level"><span data-i18n="effects"></span><output id="effects-value"></output></label>
+      <input id="effects-level" type="range" min="0" max="100" step="1">
+      <div class="dialog-actions">
+        <label><input id="mute" type="checkbox"> <span data-i18n="mute"></span></label>
+        <button type="button" id="audio-reset" class="quiet text-link" data-i18n="defaults"></button>
+      </div>
+    </dialog>
+    <video id="camera-feed" class="camera-feed" playsinline muted aria-hidden="true"></video>
+    <audio id="bgm" preload="none" loop></audio>
+  </main>
+  <script>
+    (function () {
+      // The error and retry controls must work even when a module never loads.
+      const entry = document.createElement("script");
+      const label = document.getElementById("loading-label");
+      const retry = document.getElementById("retry");
+      let language = "ko";
+      try { language = JSON.parse(localStorage.getItem("sound-painting:language")) || "ko"; } catch {}
+      const messages = {
+        ko: ["작품을 시작하지 못했습니다. 연결을 확인하고 다시 시도해 주세요.", "다시 시도"],
+        zh: ["程序未能启动。请检查本地服务后重试。", "重试"],
+        en: ["The artwork could not start. Check the local server and try again.", "Try again"],
+      };
+      const reload = () => location.reload();
+      function fail() {
+        clearTimeout(deadline);
+        const message = messages[language === "zh" || language === "en" ? language : "ko"];
+        label.textContent = message[0];
+        retry.textContent = message[1];
+        retry.hidden = false;
+        retry.addEventListener("click", reload);
+      }
+      const deadline = setTimeout(() => {
+        console.error("Artwork startup timed out while loading the application");
+        fail();
+      }, 12000);
+      document.addEventListener("artwork:started", () => {
+        clearTimeout(deadline);
+        retry.removeEventListener("click", reload);
+      }, { once: true });
+      document.addEventListener("artwork:startup-error", fail, { once: true });
+      entry.addEventListener("error", fail, { once: true });
+      entry.type = "module";
+      entry.src = "./src/main.js?v=scene-details-1";
+      document.head.append(entry);
+    })();
+  </script>
+</body>
+</html>
