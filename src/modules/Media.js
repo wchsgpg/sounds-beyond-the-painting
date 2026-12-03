@@ -1,4 +1,4 @@
-import { fetchAsset, mediaReady, setSource, waitForSeek, withTimeout } from "../utils/media.js?v=startup-3";
+import { fetchAsset, mediaReady, setSource, waitForSeek, withTimeout } from "../utils/media.js?v=web-playback-1";
 
 export class AssetManager {
   constructor(scene, cloud, music) {
@@ -62,12 +62,14 @@ export class VideoController {
     this.story = story;
     this.audio = audio;
     this.active = null;
+    this.storyWarmup = null;
     for (const video of [idle, story]) video.dataset.sceneLayer = "off";
   }
 
   async prepare(role, signal) {
+    this.stopStoryWarmup();
     this.idle.preload = "auto";
-    this.story.preload = role.preloadStory ? "auto" : "metadata";
+    this.story.preload = "none";
     this.idle.loop = true;
     setSource(this.idle, role.idle);
     setSource(this.story, role.story);
@@ -104,12 +106,38 @@ export class VideoController {
     other.dataset.visible = "false";
   }
 
-  startIdle(signal) {
+  async startIdle(signal) {
     this.audio.videoVolume(this.idle, 0, 0);
-    return this.show(this.idle, signal);
+    await this.show(this.idle, signal);
+    if (this.story.preload === "none") this.warmStoryAfterIdle(signal);
+  }
+
+  warmStoryAfterIdle(signal) {
+    this.stopStoryWarmup();
+    const controller = new AbortController();
+    this.storyWarmup = controller;
+    const options = { signal: controller.signal };
+    const warmWhenBuffered = () => {
+      const { buffered, duration } = this.idle;
+      // Let the whole short A loop load before the background B download competes with it.
+      if (buffered.length !== 1 || buffered.start(0) > 0.05 || buffered.end(0) < duration - 0.2) return;
+      this.stopStoryWarmup();
+      this.story.preload = "auto";
+    };
+    signal?.addEventListener("abort", () => controller.abort(), { ...options, once: true });
+    for (const event of ["progress", "canplaythrough", "timeupdate"]) {
+      this.idle.addEventListener(event, warmWhenBuffered, options);
+    }
+    warmWhenBuffered();
+  }
+
+  stopStoryWarmup() {
+    this.storyWarmup?.abort();
+    this.storyWarmup = null;
   }
 
   async playStory(signal) {
+    this.stopStoryWarmup();
     this.story.preload = "auto";
     await mediaReady(this.story, 2, 12000, signal);
     await waitForSeek(this.story, 0, signal);
@@ -145,6 +173,7 @@ export class VideoController {
   }
 
   hide({ unload = false } = {}) {
+    this.stopStoryWarmup();
     for (const video of [this.idle, this.story]) {
       video.dataset.visible = "false";
       video.dataset.sceneLayer = "off";

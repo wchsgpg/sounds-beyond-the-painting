@@ -44,7 +44,7 @@ function period(id, characters, options = {}) {
     const folder = `./assets/${id}/${name}`;
     const idle = `${folder}/idle.mp4`;
     return [name, {
-      cover: `${folder}/cover.png`,
+      cover: `${folder}/cover.webp`,
       idle,
       story: `${folder}/story.mp4`,
       hint: preview
@@ -53,14 +53,13 @@ function period(id, characters, options = {}) {
       hotspot: hotspots[name],
       timeHotspots: videoHotspots(celestialCenters[id]?.[name] ?? {}, celestial),
       storyBox,
-      preloadStory: Boolean(settings.preloadStory),
     }];
   }));
   return { id, painting: "./assets/morning/main/landscape.png", aspect: 1672 / 941, roles, ...settings };
 }
 
 const subtitleManifest = "./src/config/story-captions.json";
-const expandedPeriod = { subtitleManifest, preloadStory: true, dynamicStoryMix: true };
+const expandedPeriod = { subtitleManifest, dynamicStoryMix: true };
 
 export const scenes = {
   morning: period("morning", {

@@ -45,9 +45,11 @@ export function waitForSeek(video, seconds = 0, signal) {
 }
 
 export function setSource(element, path) {
-  const url = new URL(path, document.baseURI).href;
-  if (element.src !== url || element.error) {
-    element.src = url;
+  const url = new URL(path, document.baseURI);
+  // Use a fresh cache key for the web encodes while keeping the subtitle paths stable.
+  if (url.pathname.endsWith(".mp4")) url.searchParams.set("v", "web-playback-1");
+  if (element.src !== url.href || element.error) {
+    element.src = url.href;
     element.load();
   }
 }

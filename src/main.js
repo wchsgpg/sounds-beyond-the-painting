@@ -1,6 +1,6 @@
-import { audioDefaults, dwellSettings, gestureSettings, inputActions, mix, scenes, work } from "./config/work.js?v=day-cycle-2";
-import { AssetManager, VideoController } from "./modules/Media.js?v=startup-3";
-import { CloudTransitionController } from "./modules/CloudTransition.js";
+import { audioDefaults, dwellSettings, gestureSettings, inputActions, mix, scenes, work } from "./config/work.js?v=web-playback-1";
+import { AssetManager, VideoController } from "./modules/Media.js?v=web-playback-1";
+import { CloudTransitionController } from "./modules/CloudTransition.js?v=web-playback-1";
 import { AudioManager } from "./modules/Audio.js?v=scene-details-1";
 import { GestureController } from "./modules/Gesture.js";
 import { HotspotManager } from "./modules/Hotspots.js?v=scene-details-1";
@@ -378,7 +378,7 @@ class AppController {
       // Keep the last period's visible seals in the gallery. Playback starts fresh on re-entry.
       if (this.currentScene.id !== work.initialScene) this.setPlaybackScene(scenes[work.initialScene]);
       this.showPainting(true);
-      this.video.hide();
+      this.video.hide({ unload: true });
       this.currentRole = null;
       this.ui.state(this.state, null);
     };
@@ -454,7 +454,7 @@ class AppController {
     this.pendingStamp = null;
     this.currentRole = null;
     this.entered = false;
-    this.video.hide();
+    this.video.hide({ unload: true });
     this.audio.resetMusic();
     this.showPainting(true);
     for (const stamp of this.ui.stamps.values()) delete stamp.dataset.stamp;

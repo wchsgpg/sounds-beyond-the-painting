@@ -1,4 +1,4 @@
-import { mediaReady, setSource, waitForSeek } from "../utils/media.js";
+import { mediaReady, setSource, waitForSeek } from "../utils/media.js?v=web-playback-1";
 
 export class CloudTransitionController {
   constructor(video, config, audio) {
